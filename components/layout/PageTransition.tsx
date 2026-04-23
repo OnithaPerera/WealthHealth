@@ -1,13 +1,13 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion, Variants } from 'framer-motion'
 
 interface PageTransitionProps {
   children: React.ReactNode
   className?: string
 }
 
-const variants = {
+const variants: Variants = {
   hidden:  { opacity: 0, y: 12 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.3, ease: "easeOut" } },
 }
@@ -34,7 +34,7 @@ export function StaggerContainer({ children, className }: PageTransitionProps) {
       variants={{
         hidden:  {},
         visible: { transition: { staggerChildren: 0.07 } },
-      }}
+      } as Variants}
       className={className}
     >
       {children}
@@ -50,7 +50,7 @@ export function StaggerItem({ children, className }: PageTransitionProps) {
         hidden:  { opacity: 0, y: 14, scale: 0.98 },
         visible: { opacity: 1, y: 0,  scale: 1,
           transition: { duration: 0.3, ease: "easeOut" } },
-      }}
+      } as Variants}
       className={className}
     >
       {children}
