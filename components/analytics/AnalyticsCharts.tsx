@@ -89,7 +89,7 @@ export default function AnalyticsCharts({ transactions }: { transactions: Transa
                     ))}
                   </Pie>
                   <RechartsTooltip 
-                    formatter={(val: number) => formatMoney(val)} 
+                    formatter={(val: any) => formatMoney(val as number)} 
                     contentStyle={{ background: 'rgba(15,23,42,0.95)', border: '1px solid var(--border)', borderRadius: '8px', fontSize: '0.8rem', color: '#fff' }} 
                     itemStyle={{ color: '#fff' }}
                   />
@@ -129,7 +129,7 @@ export default function AnalyticsCharts({ transactions }: { transactions: Transa
                 tickFormatter={(val) => `Rs.${(val/1000).toFixed(0)}k`} 
               />
               <RechartsTooltip 
-                formatter={(val: number) => formatMoney(val)} 
+                formatter={(val: any) => formatMoney(val as number)} 
                 cursor={{ fill: 'rgba(255,255,255,0.02)' }}
                 contentStyle={{ background: 'rgba(15,23,42,0.95)', border: '1px solid var(--border)', borderRadius: '8px', fontSize: '0.8rem', color: '#fff' }} 
               />
